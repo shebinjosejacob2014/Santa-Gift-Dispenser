@@ -9,9 +9,27 @@
 
 *Kids get a present. Grown-ups have to beat Santa first.*
 
+## The Story: Santa Needed a Day Job
+
+Every December the same thing happens at our office party. The gift table fills up, someone shouts "help yourselves!", and within ten minutes it looks like a raccoon got there first. The kids have no idea which box is theirs, the grown-ups are too polite to dig in, and nobody remembers who gave what.
+
+So we asked a simple question: what if the presents were handed out by someone who actually *looked* at you?
+
+Not a button. Not a vending machine. A Santa. One who notices when you walk up, says hello, guesses your age (always a few kind years younger), and decides what you deserve.
+
+The rules wrote themselves:
+
+- **Little ones** don't wait. Santa spots them, cheers, and the gift comes straight out.
+- **Grown-ups** have to earn it. One quick game of rock-paper-scissors, played with a real hand in front of the camera.
+- **Everybody** still wins. Lose the first round and Santa calls a rematch. By the second round, Christmas magic is on your side.
+
+Then came the hard part. The box had no screen, no keyboard and no cloud to lean on. Everything, from spotting a face to reading a hand to finding the right words, had to happen inside the box, on one small board. That board became the RDK X5: its BPU watches faces and hands, its CPU gives Santa a voice, and two little servo arms do the heavy lifting while Jingle Bells plays along.
+
+No picture ever leaves the box. The only thing that comes out is the present.
+
 ## Project overview
 
-Santa Gift Dispenser is a Christmas gift box that watches, talks and plays. It runs on a [D-Robotics RDK X5](https://d-robotics.cc/rdkx5) with a USB webcam, a speaker and two MG90 servos, and it has no screen. When someone walks up, Santa wakes, looks them over and announces their age, always a few years younger than it looks. Anyone who seems under 16 gets a gift straight away. Grown-ups are challenged to rock-paper-scissors or a coin flip, played with real hand gestures in front of the camera. A loss earns a tease and a rematch, and Santa always gives in eventually, because everybody gets a present. When it's time, Santa announces the gift, fakes a delivery or two, then pushes the present out with two servo arms while Jingle Bells plays in time with the motion. Faces and hands are found by the RDK's own BPU models, age and voice run on the CPU, and no image ever leaves the board.
+Santa Gift Dispenser is a Christmas gift box that watches, talks and plays. It runs on a [D-Robotics RDK X5](https://d-robotics.cc/rdkx5) with a USB webcam, a speaker and two MG90 servos, and it has no screen. When someone walks up, Santa wakes, looks them over and announces their age, always a few years younger than it looks. Anyone who seems under 16 gets a gift straight away. Grown-ups are challenged to rock-paper-scissors, played with a real hand gesture in front of the camera. Lose the first round and Santa calls a rematch; the second round is always yours, because everybody gets a present. When it's time, Santa announces the gift, fakes a delivery or two, then pushes the present out with two servo arms while Jingle Bells plays in time with the motion. Faces and hands are found by the RDK's own BPU models, age and voice run on the CPU, and no image ever leaves the board.
 
 ## Links
 
@@ -22,20 +40,6 @@ Santa Gift Dispenser is a Christmas gift box that watches, talks and plays. It r
 
 License: TODO (see [License](#license))
 
-## The Box That Wouldn't Just Hand It Over
-
-It started as an Arduino sketch: two servos, one arm swings out and back, then the other. It worked, but it was a vending machine. Press, receive, walk away.
-
-We wanted the box to *meet* people. At a Christmas party, anyone can walk up: a five-year-old, a teenager, someone's grandad, the colleague who insists they're too cool for this. A button can't tell them apart. A camera can.
-
-So the rules became:
-
-- **Kids** get a gift, no questions asked.
-- **Grown-ups** have to win one, at rock-paper-scissors or a coin flip, with nothing but their hands.
-- **Nobody** goes home empty-handed. Santa teases, demands a rematch, and finally gives in.
-
-All of it had to run on the board: no cloud vision, no uploads, no display (we had nowhere to put one). Just a box, a camera, a voice, and two arms.
-
 ## Demo
 
 - Demo video: TODO (add demo video URL)
@@ -44,9 +48,8 @@ All of it had to run on the board: no cloud vision, no uploads, no display (we h
 ## Features
 
 - **Age-aware welcome:** Santa estimates age from the face on the CPU and announces a flattering number. Under 16 means an instant gift.
-- **Rock-paper-scissors with real hands:** open hand = paper, victory sign = scissors, any other raised hand = rock. Santa throws at random and reacts to the result.
-- **Coin of destiny:** thumbs up calls heads, an open hand or thumbs down calls tails. A drumroll plays, then the verdict.
-- **Everybody wins:** a loss means a tease, a twitch of the arm and a rematch. After five losses Santa gives in, and an unreadable hand is ruled a win by "Christmas magic".
+- **Rock-paper-scissors with real hands:** open hand = paper, victory sign = scissors, any other raised hand = rock. Santa always counts "Rock... paper... scissors... GO!" so players know exactly when to throw.
+- **Everybody wins:** a loss means a quick rematch, and the player always wins by the second round. An unreadable hand is ruled a win by "Christmas magic".
 - **Never the same line twice:** a mix-and-match grammar builds every sentence, with no repeats among the last 50 lines. There are no fixed announcements.
 - **Fake-outs:** "The hatch is opening..." The arm starts to move, then stops. "Oops, wrong button! Now for real!"
 - **In sync with the music:** the gift line is spoken first, then the arms move while Jingle Bells plays, with clock-driven servo timing so a busy CPU never drags the motion.
@@ -162,7 +165,7 @@ Santa had to sound like Santa: warm, old, jolly, never grumpy. We auditioned sev
 
 ![Speaker](assets/Speaker.jpg)
 
-Then there was the script. We didn't want fixed announcements, so every line is built from a grammar (`santa/grammar.yaml`) of interchangeable parts: greetings, roasts, countdowns, verdicts, teases. "Ho ho, oh ho! Well hello there, superstar! Donner says you're one of the nicest people he knows!" is assembled on the spot.
+Then there was the script. We didn't want fixed announcements, so every line is built from a grammar (`santa/grammar.yaml`) of interchangeable parts: greetings, age guesses, countdowns, verdicts, rematches. Early versions were chatty; the final script keeps every line short and festive ("A grown-up! Rock, paper, scissors!"), and Santa never says the same line twice in a row.
 
 That caused one last problem. Every line was new, so Piper had to render it before Santa could speak, and under load a 6-second line took 4–5 seconds to render. Santa now splits lines into sentences, caches each sentence, and starts speaking as soon as the first one is ready while the rest render.
 
@@ -271,7 +274,7 @@ Santa/
 ├── santa/
 │   ├── main.py            # app: wires vision, game, voice and servos together
 │   ├── game.py            # game state machine
-│   ├── games.py           # rock-paper-scissors and coin-flip rules
+│   ├── games.py           # rock-paper-scissors rules
 │   ├── hands.py           # hand shape rules on the 21 keypoints
 │   ├── ros_vision.py      # ROS 2 subscriber, face memory, /santa_view preview
 │   ├── ros_bridge.py      # perception messages -> people and hands
