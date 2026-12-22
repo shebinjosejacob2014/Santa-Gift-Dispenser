@@ -1,0 +1,21 @@
+[Unit]
+Description=Santa's gift dispenser (game, voice, servos)
+After=sound.target santa-vision.service
+Wants=santa-vision.service
+
+[Service]
+Type=simple
+User=sunrise
+Group=sunrise
+SupplementaryGroups=gpio audio video
+WorkingDirectory=/home/sunrise/Santa
+Environment=PYTHONUNBUFFERED=1
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/bin/bash -c 'source /opt/tros/humble/setup.bash && export PATH=$HOME/.local/bin:$PATH && exec python3 -m santa.main'
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# Overrides for santa/config.py DEFAULTS. Edit on the board.
+servo:
+  arm1_pin: 32
+  arm2_pin: 33
+game:
+  challenge_s: 10

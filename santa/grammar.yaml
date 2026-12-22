@@ -1,0 +1,33 @@
+# Santa's lines: short and sweet. #symbol# = nested pick, {slot} = live context.
+# Alternatives may be {t: text, need: [ctx keys], tags: [...]}. Never comment on looks; kid lines never tease.
+
+ho: ["Ho ho ho!", "Ho ho!"]
+
+beckon: ["Ho ho ho! Come say hi!", "Psst! Come closer!", "Hello there! Come over!"]
+wake: ["#ho# Hello there!", "#ho# There you are!", "#ho# Welcome!", "#ho# Merry Christmas!"]
+
+# grown-ups: the age, then straight into rock-paper-scissors
+roast:
+  - {t: "You look {age}! Rock, paper, scissors!", need: [age]}
+  - {t: "{age}, give or take a reindeer! Rock, paper, scissors!", need: [age]}
+  - {t: "I'd say {age}! Let's play rock, paper, scissors!", need: [age]}
+  - "A grown-up! Rock, paper, scissors!"
+rps_rules: ["Hand out, away from your face.", "Hold your hand out, away from your face.", "Hand out to the side."]
+closer: ["Hand out, away from your face!"]
+countdown: ["Rock... [0.75s] paper... [0.75s] scissors... [0.75s] GO!"]  # [0.75s] = that much silence
+show_hand: ["Can't see your hand! #closer#", "Where's that hand? #closer#"]
+rps_win: ["{throw} beats {santa_throw}! You win!", "I threw {santa_throw}. You win!", "{throw}! You beat Santa!"]
+rps_lose: ["{santa_throw} beats {throw}! Santa wins!", "I threw {santa_throw}. Santa wins!", "{santa_throw}! Santa wins this one!"]
+rps_tie: ["{throw} and {throw}! A tie!", "We both picked {throw}!", "A tie!"]
+rematch: ["One more!", "Again!", "Rematch!"]
+random_call: ["Couldn't see that, you win anyway!", "Christmas magic says you win!"]
+
+fakeout: ["Here's your gift...", "Here it comes...", "Opening the hatch..."]
+fakeout_turn: ["Oops! Now for real!", "Just kidding! Here it comes!", "Oops, wrong button!"]
+bye_winner: ["Merry Christmas! #ho#", "Enjoy your gift!", "Well played! Merry Christmas!"]
+
+# kids: a gift straight away
+kid_welcome: ["#ho# You're on the nice list!", "#ho# A little elf! Nice list!", "#ho# Hello, superstar!"]
+kid_group: ["#ho# A little elf! A gift for you!", "#ho# Nice list visitors! Here's a gift!"]
+dispense_kid: ["Here's your present!", "A gift for you!", "Here it comes!"]
+bye_kid: ["Merry Christmas! #ho#", "Enjoy your present!", "Bye bye! Merry Christmas!"]

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <text x="20" y="28" font-size="16" font-weight="bold" fill="#b3001b">santa-vision.service (TROS ROS 2 Humble, BPU)</text>
+  <rect x="20" y="40" width="160" height="60" rx="8" fill="#fde8e8" stroke="#b3001b"/>
+  <text x="100" y="66" text-anchor="middle">USB camera</text><text x="100" y="84" text-anchor="middle" fill="#555">hobot_usb_cam</text>
+  <rect x="220" y="40" width="200" height="60" rx="8" fill="#fde8e8" stroke="#b3001b"/>
+  <text x="320" y="62" text-anchor="middle">mono2d_body_detection</text><text x="320" y="80" text-anchor="middle" fill="#555">body / head / face / hand boxes</text>
+  <rect x="460" y="40" width="190" height="60" rx="8" fill="#fde8e8" stroke="#b3001b"/>
+  <text x="555" y="62" text-anchor="middle">hand_lmk_detection</text><text x="555" y="80" text-anchor="middle" fill="#555">21 hand keypoints</text>
+  <rect x="690" y="40" width="190" height="60" rx="8" fill="#fde8e8" stroke="#b3001b"/>
+  <text x="785" y="62" text-anchor="middle">hand_gesture_detection</text><text x="785" y="80" text-anchor="middle" fill="#555">Palm / Victory / ThumbUp</text>
+  <line x1="180" y1="70" x2="218" y2="70" stroke="#444" marker-end="url(#a)"/>
+  <line x1="420" y1="70" x2="458" y2="70" stroke="#444" marker-end="url(#a)"/>
+  <line x1="650" y1="70" x2="688" y2="70" stroke="#444" marker-end="url(#a)"/>
+  <text x="20" y="178" font-size="16" font-weight="bold" fill="#1b6b2f">santa.service (Python)</text>
+  <rect x="20" y="190" width="200" height="70" rx="8" fill="#e6f4ea" stroke="#1b6b2f"/>
+  <text x="120" y="216" text-anchor="middle">ros_vision / ros_bridge</text><text x="120" y="234" text-anchor="middle" fill="#555">people, hands, face memory</text><text x="120" y="250" text-anchor="middle" fill="#555">/image JPEG frames</text>
+  <rect x="270" y="190" width="170" height="70" rx="8" fill="#e6f4ea" stroke="#1b6b2f"/>
+  <text x="355" y="216" text-anchor="middle">Age worker (CPU)</text><text x="355" y="234" text-anchor="middle" fill="#555">YuNet face +</text><text x="355" y="250" text-anchor="middle" fill="#555">Caffe age net</text>
+  <rect x="490" y="190" width="190" height="70" rx="8" fill="#e6f4ea" stroke="#1b6b2f"/>
+  <text x="585" y="216" text-anchor="middle">Game state machine</text><text x="585" y="234" text-anchor="middle" fill="#555">kid gift / rock-paper-</text><text x="585" y="250" text-anchor="middle" fill="#555">scissors / coin flip</text>
+  <line x1="785" y1="100" x2="785" y2="140" stroke="#444"/><line x1="785" y1="140" x2="120" y2="140" stroke="#444"/>
+  <line x1="120" y1="140" x2="120" y2="188" stroke="#444" marker-end="url(#a)"/>
+  <text x="430" y="134" text-anchor="middle" fill="#555">/hobot_hand_gesture_detection + /image</text>
+  <line x1="220" y1="225" x2="268" y2="225" stroke="#444" marker-end="url(#a)"/>
+  <line x1="440" y1="225" x2="488" y2="225" stroke="#444" marker-end="url(#a)"/>
+  <rect x="490" y="320" width="190" height="70" rx="8" fill="#fff4d6" stroke="#9a6b00"/>
+  <text x="585" y="346" text-anchor="middle">Speech grammar + Piper</text><text x="585" y="364" text-anchor="middle" fill="#555">per-sentence cache, streamed</text><text x="585" y="380" text-anchor="middle" fill="#555">speaker + Jingle Bells</text>
+  <rect x="720" y="320" width="160" height="70" rx="8" fill="#fff4d6" stroke="#9a6b00"/>
+  <text x="800" y="346" text-anchor="middle">Dispenser</text><text x="800" y="364" text-anchor="middle" fill="#555">sysfs hardware PWM</text><text x="800" y="380" text-anchor="middle" fill="#555">pins 32 / 33, 2 servos</text>
+  <line x1="585" y1="260" x2="585" y2="318" stroke="#444" marker-end="url(#a)"/>
+  <line x1="680" y1="245" x2="790" y2="318" stroke="#444" marker-end="url(#a)"/>
+  <rect x="20" y="320" width="420" height="70" rx="8" fill="#eef1f8" stroke="#3b4f8a"/>
+  <text x="230" y="346" text-anchor="middle">/santa_view to web preview (port 8000)</text><text x="230" y="364" text-anchor="middle" fill="#555">debug only: shows what Santa reads; LAN, nothing leaves the board</text>
+  <line x1="120" y1="260" x2="120" y2="318" stroke="#444" marker-end="url(#a)"/>
+</svg>

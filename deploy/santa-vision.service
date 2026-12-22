@@ -1,0 +1,17 @@
+[Unit]
+Description=Santa vision: RDK TROS camera + body/hand/gesture pipeline (BPU)
+After=network.target
+
+[Service]
+Type=simple
+User=sunrise
+SupplementaryGroups=video
+WorkingDirectory=/home/sunrise/Santa/ros
+ExecStart=/home/sunrise/Santa/ros/run_vision.sh
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
