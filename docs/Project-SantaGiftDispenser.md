@@ -67,9 +67,10 @@ Wiring details are in [docs/WIRING.md](WIRING.md).
 
 ## Setup and run
 
-Requirements: RDK X5 with the RDK OS (Ubuntu 22.04) and TROS Humble installed, a USB webcam, a speaker on the board audio output, and two servos wired as above. Python packages are listed in `requirements.txt`, plus `piper-tts==1.2.0`. Models are downloaded once, after which everything runs offline.
+Requirements: RDK X5 with the RDK OS (Ubuntu 22.04) and TROS Humble installed, a USB webcam, a speaker on the board audio output, and two servos wired as above. Python packages are listed in `requirements.txt`, plus `piper-tts==1.2.0`. Models are downloaded once, after which everything runs offline. File paths and commands on this page are relative to the `Code` folder.
 
 ```bash
+cd ~/Santa/Code
 ./tools/fetch_models.sh && pip3 install --user -r requirements.txt piper-tts==1.2.0   # face, age and voice models
 mkdir -p ros/config && cp /opt/tros/humble/lib/{mono2d_body_detection,hand_lmk_detection,hand_gesture_detection}/config/* ros/config/   # TROS BPU models
 python3 tools/make_sfx.py && python3 tools/test_servos.py --dispense                    # jingle + sound effects; check the arms

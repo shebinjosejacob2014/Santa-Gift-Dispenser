@@ -13,7 +13,7 @@
 - If an arm doesn't move, swap `arm1_pwm`/`arm2_pwm` channels in `config.yaml`, or check `srpi-config` PWM setting.
 - Permissions: `/etc/udev/rules.d/99-santa-pwm.rules` gives group `gpio` write access to PWM sysfs.
 
-Test: `python3 tools/test_servos.py --rest | --fakeout | --dispense`
+Test (from the `Code` folder): `python3 tools/test_servos.py --rest | --fakeout | --dispense`
 
 ## Camera
 USB webcam in any USB-A port → `/dev/video0`.

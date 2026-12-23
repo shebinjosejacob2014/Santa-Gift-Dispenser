@@ -203,7 +203,7 @@ With no screen, debugging was hard. We couldn't see what Santa saw. So we republ
 The final run: a face walks up, Santa wakes, guesses the age, challenges the grown-up to rock-paper-scissors, loses gracefully after a few rounds, fakes the delivery ("Oops, wrong button!"), and dispenses the gift to Jingle Bells. Then it waits for the frame to clear and starts beckoning the next visitor.
 
 ```bash
-cd ~/Santa
+cd ~/Santa/Code
 python3 -m santa.main            # run Santa in the foreground (santa-vision must be running)
 journalctl -u santa -f           # or watch the service log: states, every line said, hand reads
 ```
@@ -266,13 +266,14 @@ Servo rest positions are 180° for arm 1 and 0° for arm 2. More detail is in [d
 
 1. Flash the RDK OS (Ubuntu 22.04) with TROS Humble onto the microSD card and boot the RDK X5.
 2. Wire the servos, webcam and speaker as described in [Wiring](#wiring).
-3. Copy this repository to `~/Santa` on the board.
+3. Copy this repository to `~/Santa` on the board. All commands below run from its `Code` folder.
 4. Download the face, age and voice models, and install the Python packages.
 5. Copy the TROS BPU models into `ros/config`.
 6. Generate the sound effects and check the servos.
 7. Install the PWM udev rule and the two services.
 
-```
+```bash
+cd ~/Santa/Code
 ./tools/fetch_models.sh
 pip3 install --user -r requirements.txt piper-tts==1.2.0
 mkdir -p ros/config && cp /opt/tros/humble/lib/{mono2d_body_detection,hand_lmk_detection,hand_gesture_detection}/config/* ros/config/
@@ -284,6 +285,7 @@ The udev rule `/etc/udev/rules.d/99-santa-pwm.rules` gives the `gpio` group writ
 ### Start on boot
 
 ```bash
+cd ~/Santa/Code
 sudo cp deploy/santa-vision.service deploy/santa.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now santa-vision santa
@@ -296,27 +298,38 @@ Open `http://<rdk-ip>:8000` on a laptop on the same network to see the debug pre
 
 ```text
 Santa/
-├── santa/
-│   ├── main.py            # app: wires vision, game, voice and servos together
-│   ├── game.py            # game state machine
-│   ├── games.py           # rock-paper-scissors rules
-│   ├── hands.py           # hand shape rules on the 21 keypoints
-│   ├── ros_vision.py      # ROS 2 subscriber, face memory, /santa_view preview
-│   ├── ros_bridge.py      # perception messages -> people and hands
-│   ├── servos.py          # hardware PWM dispenser
-│   ├── speech.py          # mix-and-match line generator
-│   ├── grammar.yaml       # everything Santa can say
-│   ├── voice.py           # Piper TTS, sentence cache and playback
-│   ├── santa_fx.py        # voice clarity filter
-│   ├── config.py          # defaults (config.yaml overrides)
-│   └── vision/            # age worker and shared types
-├── ros/                   # TROS launch file for the vision pipeline
-├── deploy/                # systemd services
-├── tools/                 # servo, voice and hand test tools
-├── tests/                 # unit tests (pytest)
-├── assets/                # sound effects, photos, architecture diagram
-└── docs/                  # wiring notes and project write-up
+├── Code/                      # everything that runs on the board
+│   ├── santa/
+│   │   ├── main.py            # app: wires vision, game, voice and servos together
+│   │   ├── game.py            # game state machine
+│   │   ├── games.py           # rock-paper-scissors rules
+│   │   ├── hands.py           # hand shape rules on the 21 keypoints
+│   │   ├── ros_vision.py      # ROS 2 subscriber, face memory, /santa_view preview
+│   │   ├── ros_bridge.py      # perception messages -> people and hands
+│   │   ├── servos.py          # hardware PWM dispenser
+│   │   ├── speech.py          # mix-and-match line generator
+│   │   ├── grammar.yaml       # everything Santa can say
+│   │   ├── voice.py           # Piper TTS, sentence cache and playback
+│   │   ├── santa_fx.py        # voice clarity filter
+│   │   ├── config.py          # defaults (config.yaml overrides)
+│   │   └── vision/            # age worker and shared types
+│   ├── ros/                   # TROS launch file for the vision pipeline
+│   ├── deploy/                # systemd services
+│   ├── tools/                 # servo, voice and hand test tools
+│   ├── tests/                 # unit tests (pytest)
+│   ├── dispenser/             # original Arduino sketch
+│   ├── assets/sfx/            # sound effects
+│   ├── config.yaml            # settings you can change
+│   ├── requirements.txt       # Python packages
+│   ├── pytest.ini             # test settings
+│   └── run.sh                 # start Santa by hand
+├── assets/                    # photos and architecture diagram
+├── docs/                      # wiring notes and project write-up
+├── LICENSE
+└── README.md
 ```
+
+File paths and commands in this README are relative to the `Code` folder.
 
 | File | Part | Run it alone |
 | --- | --- | --- |

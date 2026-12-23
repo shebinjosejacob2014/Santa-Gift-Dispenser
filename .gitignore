@@ -2,6 +2,7 @@ __pycache__/
 models/
 voices/
 cache/
+.superpowers/
 *.pyc
-ros/config/
+Code/ros/config/
 logs/
