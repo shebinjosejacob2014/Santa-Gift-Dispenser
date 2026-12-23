@@ -1,11 +1,6 @@
 # Santa Gift Dispenser: A Talking, Hand-Reading Gift Box on the RDK X5
 
-<!-- Photos to add under assets/: Santa.jpg, Dispensing.jpg, RDK-X5.jpg,
-     WebCam.jpg, Speaker.jpg, Preview.jpg, DispenserBox.jpg, ArmsInside.jpg, RDKInside.jpg, Closed.jpg -->
-
-![Santa](assets/Santa.jpg)
-
-![Dispensing](assets/Dispensing.jpg)
+![Santa Gift Dispenser with presents and baubles](assets/Santa.jpg)
 
 *Kids get a present. Grown-ups have to beat Santa first.*
 
@@ -26,6 +21,8 @@ The rules wrote themselves:
 Then came the hard part. The box had no screen, no keyboard and no cloud to lean on. Everything, from spotting a face to reading a hand to finding the right words, had to happen inside the box, on one small board. That board became the RDK X5: its BPU watches faces and hands, its CPU gives Santa a voice, and two little servo arms do the heavy lifting while Jingle Bells plays along.
 
 No picture ever leaves the box. The only thing that comes out is the present.
+
+![Santa Gift Dispenser seen from the side](assets/SantaSide.jpg)
 
 ## Project overview
 
@@ -72,6 +69,10 @@ License: TODO (see [License](#license))
 | Dispenser box with two arms | 1 | The mechanism from the original Arduino sketch |
 | Small gifts | lots | Sweets or small wrapped presents that fit the chute |
 
+![MG90S micro servo](assets/Servo.jpg)
+
+*One of the two MG90S servos.*
+
 ### Software and services
 
 - [TROS](https://d-robotics.github.io/rdk_doc/) Humble packages: `hobot_usb_cam`, `mono2d_body_detection`, `hand_lmk_detection`, `hand_gesture_detection`, and the websocket preview.
@@ -94,7 +95,7 @@ Two systemd services split the work. `santa-vision.service` is the RDK's TROS pi
 
 We wanted a board that could see, think, talk and drive motors at once, without a cloud, a co-processor or a microcontroller. The RDK X5 does all four.
 
-![RDK X5](assets/RDK-X5.jpg)
+![D-Robotics RDK X5 board](assets/RDK-X5.jpg)
 
 | Spec | RDK X5 | What Santa uses it for |
 | --- | --- | --- |
@@ -139,7 +140,9 @@ Santa came together over three days, in five chapters, most of them about things
 
 The first version ran its own pose and object detectors. Then we found the RDK ships ready-made hand models in TROS: body/face/hand detection, 21-point hand landmarks and gesture recognition, all on the BPU. We switched to the RDK models and told Santa to look only at faces and hands.
 
-![USB webcam](assets/WebCam.jpg)
+![USB camera module](assets/WebCam.jpg)
+
+*Santa's eyes: a small USB camera module.*
 
 The first surprise: the person targets didn't include a face box, so the age estimate never ran. Faces and hands turned out to arrive as separate targets, and we rebuilt `santa/ros_bridge.py` around that.
 
@@ -150,6 +153,10 @@ The second surprise took longer. The preview clearly showed "ThumbUp", but the g
 In testing, rock kept coming out as paper, and the other way round. Rather than guess, we built `tools/record_gestures.py`: Santa calls out "Rock!", "Paper!", "Scissors!", and the board saves only the hand boxes and 21 keypoints with the label. No images are stored.
 
 The recording showed that the RDK's gesture model names paper (Palm) and scissors (Victory) almost perfectly, but has no fist gesture. So the rule became: trust the RDK for paper and scissors, and treat any other raised hand as rock, unless it's clearly a thumbs-up or another sign.
+
+![RDK detector view with two Victory hands](assets/GestureDetection.jpg)
+
+*The raw RDK detector view: body, face and hand boxes, hand keypoints, and both hands named "Victory", which Santa reads as scissors.*
 
 | Throw | Read correctly |
 | --- | --- |
@@ -163,7 +170,7 @@ Last of all, a hand-position probe (`tools/probe_hand_rois.py`) showed that the 
 
 Santa had to sound like Santa: warm, old, jolly, never grumpy. We auditioned several Piper voices (`tools/voice_audition.py`), slowed them down, deepened them and fought an echo we had added ourselves. In the end the clearest was `en_US-joe-medium` at a slightly slower pace (length scale 1.12), with a compression filter (`santa/santa_fx.py`) to make it loud and clear across a room.
 
-![Speaker](assets/Speaker.jpg)
+![Pair of small desktop speakers](assets/Speaker.jpg)
 
 Then there was the script. We didn't want fixed announcements, so every line is built from a grammar (`santa/grammar.yaml`) of interchangeable parts: greetings, age guesses, countdowns, verdicts, rematches. Early versions were chatty; the final script keeps every line short and festive ("A grown-up! Rock, paper, scissors!"), and Santa never says the same line twice in a row.
 
@@ -190,8 +197,6 @@ The fix was to drive the arms by the clock: each step goes to where the arm *sho
 Then came a scary one: after stopping the service, arm 1 stayed extended. A sudden jump back to rest could stall, and the signal was being cut too soon. Now every sequence can be aborted cleanly, arms always sweep back to rest gradually, and shutdown waits for them to settle before turning the PWM off.
 
 ### Chapter 5: The night it all came together
-
-![Debug preview](assets/Preview.jpg)
 
 With no screen, debugging was hard. We couldn't see what Santa saw. So we republish the camera view labelled with Santa's *own* reading (`/santa_view`), not the raw detector output, and serve it on the RDK's websocket preview. That made it obvious when a hand was seen but ignored.
 
@@ -221,21 +226,41 @@ Servo rest positions are 180° for arm 1 and 0° for arm 2. More detail is in [d
 
 ## Assembly
 
-![Dispenser box](assets/DispenserBox.jpg)
+**1. Lay out the parts.** The printed parts are the red box, the white base and snow-topped lid, the purple rails and gift chute, two gears, two sliding pushers and the Santa figure.
 
-The gift chute and the two arms sit in a small box. Arm 2 nudges the gift into position, and arm 1 pushes it out through the opening.
+![Printed parts laid out on a table](assets/Parts.jpg)
 
-![Arms inside](assets/ArmsInside.jpg)
+**2. Fit the first servo to the rails.** The servo sits in the side of the rail frame, with its gear underneath.
 
-Both MG90 servos are mounted so that their rest positions (arm 1 at 180°, arm 2 at 0°) keep the chute closed.
+![Rail frame with one servo and gear](assets/Rails.jpg)
 
-![RDK inside](assets/RDKInside.jpg)
+**3. Add the pushers.** The two "arms" are the red tray and the purple block. Each has a toothed edge, so a servo gear slides it along the rails.
 
-The RDK X5 sits behind the mechanism, with the servo supply and speaker beside it. Keep the servo wiring away from the moving arms.
+![Red tray and purple block on the rails](assets/Pushers.jpg)
 
-![Closed](assets/Closed.jpg)
+**4. Add the gift chute.** The square chute sits over the rails and drops a gift into the path of the pushers. Arm 2 nudges the gift into position, and arm 1 pushes it out through the opening. Mount both servos so that their rest positions (arm 1 at 180°, arm 2 at 0°) keep the chute closed.
 
-The webcam goes on top at about chest height, facing the visitors. Good front lighting helps the hand detector.
+![Finished mechanism with the gift chute](assets/Mechanism.jpg)
+
+**5. Screw on the base.** The white base plate is fixed to the red box from below.
+
+![Screwing the base plate to the box](assets/BasePlate.jpg)
+
+**6. Fit the electronics.** The RDK X5 stands on its side against the box wall, next to the mechanism. Keep the servo and USB wiring away from the moving pushers.
+
+![Inside the box: gift chute, servo wiring and RDK X5](assets/Inside.jpg)
+
+**7. Mount the camera.** The camera looks out through the small round hole at the front, beside the gift emblem. Place the box so the camera faces the visitors at about chest height. Good front lighting helps the hand detector.
+
+![Camera behind the hole in the front panel](assets/CameraHole.jpg)
+
+**8. Close the lid and load a gift.** Gifts go in through the square opening in the lid, straight into the chute.
+
+![Gift loaded through the lid](assets/GiftChute.jpg)
+
+**9. Add Santa and the speakers.** The Santa figure stands on the lid, and the speakers sit outside the box.
+
+![Finished dispenser with speakers](assets/SantaSpeakers.jpg)
 
 ## Setup and Run
 
