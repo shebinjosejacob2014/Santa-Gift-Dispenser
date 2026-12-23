@@ -52,10 +52,3 @@ class Person:
         w = max(float(w), 20.0)
         h = 1.25 * w
         return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
-
-
-@dataclass
-class Detection:
-    name: str
-    score: float
-    box: Box

@@ -138,7 +138,7 @@ Santa came together over three days, in five chapters, most of them about things
 
 ### Chapter 1: Teaching it to see
 
-The first version ran its own pose and object detectors. Then we found the RDK ships ready-made hand models in TROS: body/face/hand detection, 21-point hand landmarks and gesture recognition, all on the BPU. We switched to the RDK models and told Santa to look only at faces and hands.
+The RDK ships ready-made hand models in TROS: body/face/hand detection, 21-point hand landmarks and gesture recognition, all on the BPU. We used those and told Santa to look only at faces and hands.
 
 ![USB camera module](assets/WebCam.jpg)
 
