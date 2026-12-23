@@ -9,11 +9,11 @@ Santa Gift Dispenser is a talking, camera-driven Christmas gift box built on the
 
 ## Links
 
-- Repository: TODO (add repository URL)
-- Demo video: TODO (add demo video URL)
-- Creator/team: TODO
-- Creator profile: TODO
-- Source license: TODO (see [License](#license))
+- Repository: https://github.com/shebinjosejacob2014/Santa-Gift-Dispenser
+- Demo video: https://www.youtube.com/watch?v=sglIk4zmvb4
+- Creator/team: Coders Cafe
+- Creator profile: https://www.youtube.com/@CodersCafeTech
+- Source license: [CC BY-NC-SA 4.0](../LICENSE)
 
 ## Features
 
@@ -96,4 +96,6 @@ Logs: `journalctl -u santa -f`. Debug preview: `http://<rdk-ip>:8000`. Wiring an
 
 ## License
 
-TODO: choose a license for the project source (for example MIT) and add a LICENSE file. The sound effects in `assets/sfx` are generated procedurally by `tools/make_sfx.py`. The TROS models, Piper voice, YuNet and age-net models keep their own upstream licenses.
+Copyright (c) 2026 Coders Cafe. This project is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](../LICENSE) (CC BY-NC-SA 4.0). You may share and adapt it for non-commercial purposes if you credit Coders Cafe and share your version under the same license.
+
+The sound effects in `assets/sfx` are generated procedurally by `tools/make_sfx.py`. The TROS models, Piper voice, YuNet and age-net models keep their own upstream licenses.

@@ -30,16 +30,16 @@ Santa Gift Dispenser is a Christmas gift box that watches, talks and plays. It r
 
 ## Links
 
-- Repository: TODO (add repository URL)
-- Demo video: TODO (add demo video URL)
-- Creator/team: TODO
+- Repository: https://github.com/shebinjosejacob2014/Santa-Gift-Dispenser
+- Demo video: https://www.youtube.com/watch?v=sglIk4zmvb4
+- Creator/team: Coders Cafe
 - Project write-up: [docs/Project-SantaGiftDispenser.md](docs/Project-SantaGiftDispenser.md)
 
-License: TODO (see [License](#license))
+License: [CC BY-NC-SA 4.0](LICENSE)
 
 ## Demo
 
-- Demo video: TODO (add demo video URL)
+- Demo video: https://www.youtube.com/watch?v=sglIk4zmvb4
 - Source code: this repository
 
 ## Features
@@ -377,24 +377,13 @@ while True:
 | Servos jitter or the board resets | Servos powered from the RDK | Use a separate 5–6 V supply with a common ground |
 | Kids treated as grown-ups | Age estimate is rough | Raise `game.kid_age` in `config.yaml` |
 
-## Known Limitations and Safety
-
-### Limitations
+## Known Limitations
 
 - **Age is a guess:** a single face crop gives a rough age, so some adults pass as kids. For a gift box, that's a feature.
 - **Hand position matters:** the detector is reliable only with the hand held out, away from the face, and in front light.
 - **One player at a time:** the game follows the nearest face, so crowds can confuse it.
 - **Voice warm-up:** the first time a new sentence is used, it can start up to about 1 s late.
 - **No gift counter:** Santa doesn't know when the chute is empty.
-
-### Safety
-
-- **Servo power:** always power the servos from their own supply. The RDK 5 V pin can brown out or be damaged.
-- **Pinch points:** moving arms can catch fingers. Keep the mechanism enclosed.
-- **Children:** supervise small children, and only use gifts too big to be a choking hazard.
-- **Preview:** the web preview has no password. Use it only on a trusted network and switch it off for public events.
-- **Privacy:** no images are saved or sent. Debug logs contain only box coordinates and keypoints.
-- **Stopping:** `sudo systemctl stop santa` returns both arms to rest before switching off the PWM signal.
 
 ## What's Next
 
@@ -410,4 +399,6 @@ Built with ❤ for Christmas.
 
 ## License
 
-TODO: choose a license for the source code (for example [MIT](LICENSE)) and add a LICENSE file. The TROS models, the Piper voice, and the YuNet and age-net models keep their own upstream licenses.
+Copyright (c) 2026 Coders Cafe. This project is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](LICENSE) (CC BY-NC-SA 4.0). You may share and adapt it for non-commercial purposes if you credit Coders Cafe and share your version under the same license.
+
+The TROS models, the Piper voice, and the YuNet and age-net models keep their own upstream licenses.
