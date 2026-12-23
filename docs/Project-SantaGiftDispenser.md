@@ -1,7 +1,6 @@
 # Santa Gift Dispenser
 
-![Santa Gift Dispenser](../assets/santa-dispenser.jpg)
-<!-- TODO: add a photo of the build at assets/santa-dispenser.jpg -->
+![Santa Gift Dispenser](../assets/Santa.jpg)
 
 ## Project overview
 
